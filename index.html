@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GovTrack – India's #1 Government Job &amp; Exam Portal</title>
+<meta name="description" content="Track Central and State government jobs, exams, UPSC, SSC, Banking, Railways notifications with eligibility and apply links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nb">
+  <div class="nw">
+    <div class="logo" onclick="go('home')">
+      <div class="lm"><span>SL</span></div>
+      <div class="lt"><strong>GovTrack</strong><small>India's Job Portal</small></div>
+    </div>
+    <div class="nl" id="navLinks">
+      <a id="nl-home"  onclick="go('home')"  class="on">Home</a>
+      <a id="nl-jobs"  onclick="go('jobs')">Jobs</a>
+      <a id="nl-saved" onclick="go('saved')">Saved Jobs</a>
+      <a id="nl-cats"  onclick="go('cats')">Categories</a>
+      <a id="nl-dash"  onclick="go('dash')"  style="display:none">Dashboard</a>
+      <a id="nl-prep"  onclick="go('prep')">How to Prepare</a>
+      <a id="nl-apply" onclick="go('apply')">How to Apply</a>
+    </div>
+    <div class="nr">
+      <button class="nib" onclick="toggleNotif()" title="Notifications">🔔<span class="pip"></span></button>
+      <div id="uavWrap" style="display:none">
+        <div class="uav" id="uavEl" onclick="go('dash')" title="My Dashboard"></div>
+      </div>
+      <button class="btn bt" id="loginBtn"  onclick="openAuth('login')">Login / Signup</button>
+      <button class="btn bn" id="logoutBtn" style="display:none;font-size:12px;padding:7px 14px" onclick="logout()">Logout</button>
+      <button class="hbtn" onclick="document.getElementById('drw').classList.add('op')">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div id="drw">
+  <button class="dc" onclick="document.getElementById('drw').classList.remove('op')">✕</button>
+  <a onclick="go('home');clsDrw()">🏠 Home</a>
+  <a onclick="go('jobs');clsDrw()">💼 Jobs</a>
+  <a onclick="go('saved');clsDrw()">🔖 Saved Jobs</a>
+  <a onclick="go('cats');clsDrw()">📂 Categories</a>
+  <a id="drDash"  onclick="go('dash');clsDrw()"  style="display:none">📊 Dashboard</a>
+  <a onclick="go('prep');clsDrw()">📚 How to Prepare</a>
+  <a onclick="go('apply');clsDrw()">📝 How to Apply</a>
+  <a id="drLogin" onclick="openAuth('login');clsDrw()">🔐 Login / Signup</a>
+</div>
+
+<!-- NOTIFICATIONS DROPDOWN -->
+<div id="ndrop">
+  <div class="ndh"><span>🔔 Alerts</span><span class="ndc" id="ndcnt">8 New</span></div>
+  <div class="ndb" id="ndbody"></div>
+</div>
+
+<!-- ══════════ PAGE: HOME ══════════ -->
+<div id="pg-home" class="page act">
+  <div class="hero">
+    <div class="hcir"></div><div class="hgrid"></div>
+    <div class="hin">
+      <div>
+        <div class="hbdg"><span class="pls"></span>Live – <span id="hLC">2,847</span> Active Notifications</div>
+        <h1>Track Government<br><span class="a1">Exams &amp; Jobs</span><br>in <span class="a2">One Place</span></h1>
+        <p class="hsub">Get latest Central and State government job notifications with eligibility, apply links, and expert preparation guidance. Never miss a deadline again.</p>
+        <div class="hact">
+          <button class="btn bt" style="font-size:14.5px;padding:12px 26px" onclick="go('jobs')">Browse All Jobs →</button>
+          <button class="btn bo" style="font-size:14.5px;padding:12px 26px" onclick="go('prep')">Preparation Hub</button>
+        </div>
+        <div class="hst">
+          <div class="hs"><div class="n" id="hj">2,847</div><div class="l">Active Jobs</div></div>
+          <div class="hs"><div class="n">186</div><div class="l">Exams 2025</div></div>
+          <div class="hs"><div class="n">340+</div><div class="l">Departments</div></div>
+          <div class="hs"><div class="n">8.3L+</div><div class="l">Users</div></div>
+        </div>
+      </div>
+      <div class="hright" id="hCards"></div>
+    </div>
+  </div>
+
+  <div class="ticker"><div class="ti"><div class="ttag">🔴 URGENT</div><div class="tsc"><div class="ttr" id="tickT"></div></div></div></div>
+
+  <div class="srchw">
+    <div class="srchin">
+      <p>Smart Search</p>
+      <div style="position:relative">
+        <div class="sbox">
+          <div class="sico">🔍</div>
+          <input class="sinp" id="hSrch" type="text" placeholder='Try "SSC graduate jobs" or "Railway 12th pass"' oninput="doSuggest(this.value)" onkeydown="if(event.key==='Enter')runSearch(this.value)">
+          <select class="ssel" id="hCat">
+            <option value="">All Categories</option>
+            <option value="central">Central Govt</option>
+            <option value="state">State Govt</option>
+            <option value="banking">Banking</option>
+            <option value="ssc">SSC</option>
+            <option value="upsc">UPSC</option>
+            <option value="railways">Railways</option>
+            <option value="defence">Defence</option>
+          </select>
+          <button class="sbtn" onclick="runSearch(document.getElementById('hSrch').value)">Search →</button>
+        </div>
+        <div class="sgbox" id="sgbox"></div>
+      </div>
+      <div class="stags">
+        <span class="stag" onclick="qSearch('SSC CGL 2025')">SSC CGL</span>
+        <span class="stag" onclick="qSearch('UPSC IAS')">UPSC IAS</span>
+        <span class="stag" onclick="qSearch('SBI Clerk Banking')">SBI Clerk</span>
+        <span class="stag" onclick="qSearch('Railway NTPC')">Railways NTPC</span>
+        <span class="stag" onclick="qSearch('IBPS PO')">IBPS PO</span>
+        <span class="stag" onclick="qSearch('12th pass jobs')">12th Pass</span>
+        <span class="stag" onclick="qSearch('Engineering PSU')">Engineering</span>
+        <span class="stag" onclick="qSearch('Army Defence')">Army/Defence</span>
+      </div>
+      <div class="sctr">🔔 <span id="actCtr">120</span>+ Active Government Exams Available</div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:#fff">
+    <div class="si">
+      <div class="shd"><div><h2>🔥 Featured Notifications</h2><p class="live"><span class="ld"></span>&nbsp;Auto-updating every 5 min</p></div><span class="va" onclick="go('jobs')">View All Jobs →</span></div>
+      <div class="cgrid" id="featGrid"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="si">
+      <div class="shd"><div><h2>📈 Trending This Week</h2><p>Most viewed &amp; applied jobs right now</p></div><span class="va" onclick="go('jobs')">See All →</span></div>
+      <div class="cgrid" id="trendGrid"></div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:#fff">
+    <div class="si">
+      <div class="shd"><div><h2>📊 Popular Categories</h2><p>Top categories by active listings</p></div><span class="va" onclick="go('cats')">All Categories →</span></div>
+      <div class="popcat" id="popCat"></div>
+    </div>
+  </div>
+
+  <div class="sec catsec">
+    <div class="si">
+      <div class="shd"><div><h2>Browse by Sector</h2><p>All government job sectors</p></div><span class="va" style="color:var(--teal)" onclick="go('cats')">All →</span></div>
+      <div class="catgrid" id="catPrev"></div>
+    </div>
+  </div>
+
+  <div class="sec" id="rvSec" style="display:none">
+    <div class="si">
+      <div class="shd"><div><h2>🕒 Recently Viewed</h2><p>Pick up where you left off</p></div><button onclick="clearRV()" style="background:none;border:1px solid var(--border);padding:6px 14px;border-radius:8px;font-size:12px;color:var(--muted);cursor:pointer;">Clear History</button></div>
+      <div id="rvList"></div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:#fff">
+    <div class="si">
+      <div class="shd"><div><h2>📚 Preparation Hub</h2><p>Expert study plans and resources</p></div><span class="va" onclick="go('prep')">Full Guide →</span></div>
+      <div class="cgrid" id="prepTeaser"></div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--navy);padding:44px 22px">
+    <div class="si" style="text-align:center">
+      <p style="color:var(--teal);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px">Never Miss a Deadline</p>
+      <h2 style="font-size:30px;font-weight:900;color:#fff;letter-spacing:-.5px;margin-bottom:12px">Set Up Job Alerts</h2>
+      <p style="color:rgba(255,255,255,.6);font-size:14.5px;margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto">Get email &amp; SMS reminders for deadlines. Personalized by category and qualification.</p>
+      <div style="display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap">
+        <input id="alEmail" type="email" placeholder="your@email.com" style="flex:1;min-width:180px;padding:12px 16px;border-radius:9px;border:none;font-family:'Poppins',sans-serif;font-size:13.5px;outline:none">
+        <button class="btn bt" style="padding:12px 22px;font-size:13.5px" onclick="setAlert()">Set Alert 🔔</button>
+      </div>
+      <p id="alMsg" style="margin-top:10px;font-size:12.5px;color:var(--teal);display:none">✅ Alert saved! You'll receive reminders before every deadline.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: JOBS ══════════ -->
+<div id="pg-jobs" class="page">
+  <div class="sec">
+    <div class="si">
+      <div class="shd"><div><h2>💼 All Job Notifications</h2><p class="live"><span class="ld"></span>&nbsp;Real-time listings</p></div></div>
+      <div style="background:#fff;border-radius:11px;padding:15px 18px;box-shadow:var(--s1);margin-bottom:20px;display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+        <div style="position:relative;flex:1;min-width:180px">
+          <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px">🔍</span>
+          <input type="text" id="jSrch" placeholder="Search jobs, organizations..." style="width:100%;padding:9px 12px 9px 34px;border:1.5px solid var(--border);border-radius:8px;font-family:'Poppins',sans-serif;font-size:13px;outline:none" oninput="renderJobs()">
+        </div>
+        <select id="jQual" style="padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'Poppins',sans-serif;font-size:12.5px;outline:none;background:#fff" onchange="renderJobs()">
+          <option value="">All Qualifications</option>
+          <option value="10th">10th Pass</option>
+          <option value="12th">12th Pass</option>
+          <option value="graduate">Graduate</option>
+          <option value="engineering">Engineering</option>
+          <option value="postgraduate">Post Graduate</option>
+        </select>
+        <select id="jLoc" style="padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'Poppins',sans-serif;font-size:12.5px;outline:none;background:#fff" onchange="renderJobs()">
+          <option value="">All Locations</option>
+          <option value="pan india">Pan India</option>
+          <option value="delhi">Delhi</option>
+          <option value="mumbai">Mumbai</option>
+          <option value="chennai">Chennai</option>
+        </select>
+      </div>
+      <div class="fb">
+        <button class="fc on" onclick="jFilter('all',this)">All</button>
+        <button class="fc" onclick="jFilter('upcoming',this)">🟢 Upcoming</button>
+        <button class="fc" onclick="jFilter('closing',this)">🟡 Closing Soon</button>
+        <button class="fc" onclick="jFilter('today',this)">🔴 Last Date Today</button>
+        <button class="fc" onclick="jFilter('central',this)">Central Govt</button>
+        <button class="fc" onclick="jFilter('banking',this)">Banking</button>
+        <button class="fc" onclick="jFilter('railways',this)">Railways</button>
+        <button class="fc" onclick="jFilter('ssc',this)">SSC</button>
+        <button class="fc" onclick="jFilter('upsc',this)">UPSC</button>
+        <select class="fsl" onchange="jSort(this.value)">
+          <option value="latest">Latest First</option>
+          <option value="deadline">By Deadline</option>
+          <option value="vacancies">By Vacancies</option>
+        </select>
+      </div>
+      <div class="cgrid" id="jobsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: SAVED ══════════ -->
+<div id="pg-saved" class="page">
+  <div class="sec">
+    <div class="si">
+      <div class="shd"><div><h2>🔖 Saved Jobs</h2><p>Your bookmarked opportunities</p></div><button class="btn bn" style="font-size:12px;padding:8px 16px" onclick="clearSaved()">Clear All</button></div>
+      <div id="savedGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: CATEGORIES ══════════ -->
+<div id="pg-cats" class="page">
+  <div class="sec catsec" style="padding-bottom:0">
+    <div class="si"><div class="shd"><div><h2>📂 All Categories</h2><p>Browse by government sector</p></div></div><div class="catgrid" id="catFull" style="padding-bottom:46px"></div></div>
+  </div>
+  <div class="sec">
+    <div class="si">
+      <div class="shd"><div><h2 id="catJobHd">Central Government Jobs</h2><p id="catJobSub">Showing all listings</p></div></div>
+      <div class="cgrid" id="catJobsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: DASHBOARD ══════════ -->
+<div id="pg-dash" class="page">
+  <div class="sec">
+    <div class="si">
+      <div id="dashLock" style="text-align:center;padding:60px 20px">
+        <div style="font-size:52px;margin-bottom:14px">🔐</div>
+        <h2 style="color:var(--navy);margin-bottom:10px">Login Required</h2>
+        <p style="color:var(--muted);margin-bottom:20px">Please login or signup to access your personal dashboard.</p>
+        <button class="btn bt" onclick="openAuth('login')" style="font-size:14px;padding:11px 26px">Login / Signup</button>
+      </div>
+      <div id="dashContent" style="display:none">
+        <div id="evbar" class="evbar" style="display:none"><span style="font-size:20px">📧</span><p>Please verify your email to receive job alerts and deadline reminders.</p><button onclick="sendVerify()">Verify Now</button></div>
+        <div class="shd"><div><h2 id="dashWelcome">Welcome back!</h2><p>Your personalized government job tracker</p></div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px" id="dashStats"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px" id="dashPanels"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="dpanel"><div class="dph"><span>⏰ Upcoming Deadlines</span></div><div id="dashDeadlines" style="max-height:260px;overflow-y:auto"></div></div>
+          <div class="dpanel"><div class="dph"><span>⚙️ Preferences &amp; Notifications</span></div><div style="padding:14px 18px" id="prefPanel"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: PREPARE ══════════ -->
+<div id="pg-prep" class="page">
+  <div class="sec" style="background:var(--navy);padding-bottom:0">
+    <div class="si">
+      <h2 style="color:#fff;font-size:28px;font-weight:900;margin-bottom:7px">📚 Preparation Hub</h2>
+      <p style="color:rgba(255,255,255,.58);font-size:14.5px;margin-bottom:26px">Everything you need to crack government exams</p>
+      <div class="ptabs">
+        <button class="ptab on" onclick="pTab('tips',this)">💡 Study Tips</button>
+        <button class="ptab" onclick="pTab('syl',this)">📋 Syllabus</button>
+        <button class="ptab" onclick="pTab('pap',this)">📄 Previous Papers</button>
+        <button class="ptab" onclick="pTab('plan',this)">📅 Study Plans</button>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="si">
+      <div id="pc-tips" class="pcont on"><div class="cgrid" id="tipsGrid"></div></div>
+      <div id="pc-syl"  class="pcont"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px" id="sylGrid"></div></div>
+      <div id="pc-pap"  class="pcont"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:15px" id="papGrid"></div></div>
+      <div id="pc-plan" class="pcont"><div class="cgrid" id="planGrid"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: HOW TO APPLY ══════════ -->
+<div id="pg-apply" class="page">
+  <div class="sec" style="background:var(--navy)">
+    <div class="si">
+      <h2 style="color:#fff;font-size:28px;font-weight:900;margin-bottom:7px">📝 How to Apply for Government Jobs</h2>
+      <p style="color:rgba(255,255,255,.58);font-size:14.5px">Complete step-by-step guide for every aspirant</p>
+    </div>
+  </div>
+  <div class="sec"><div class="si" style="max-width:740px"><div id="applySteps"></div></div></div>
+  <div class="sec" style="background:#fff;padding-top:0">
+    <div class="si">
+      <h3 style="font-size:21px;font-weight:800;color:var(--navy);margin-bottom:18px">📋 Documents Checklist</h3>
+      <div class="cgrid" id="docsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- JOB DETAIL MODAL -->
+<div id="mov" onclick="closeMov(event)">
+  <div class="modal" id="mBox">
+    <div class="mhd"   id="mHd"></div>
+    <div class="mbody" id="mBody"></div>
+    <div class="stky"  id="mFt"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="amov" onclick="closeAmov(event)">
+  <div class="am">
+    <button class="amcl" onclick="document.getElementById('amov').classList.remove('op');document.body.style.overflow=''">✕</button>
+    <div class="amhd"><h2 id="amTitle">Login to GovTrack</h2><p id="amSub">Access personalized job alerts and saved jobs</p></div>
+    <div class="amtabs" id="amTabs">
+      <button class="amtab on" onclick="switchAm('login',this)">Login</button>
+      <button class="amtab"    onclick="switchAm('signup',this)">Sign Up</button>
+    </div>
+    <div class="ambd" id="amBody"></div>
+  </div>
+</div>
+
+<!-- AI CHATBOT -->
+<button id="cbtn" onclick="toggleChat()">🤖<span class="cp"></span></button>
+<div id="cwin">
+  <div class="chd">
+    <div class="cav">🤖</div>
+    <div class="chi"><strong>GovTrack AI</strong><small>● Online – Ask me anything</small></div>
+    <button class="ccc" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="cmsg" id="cmsgs"></div>
+  <div class="ctyp" id="ctyp">GovTrack AI is typing...</div>
+  <div class="cqs"  id="cqs"></div>
+  <div class="cinr">
+    <input class="cinp" id="cinp" placeholder="Ask about jobs, eligibility..." onkeydown="if(event.key==='Enter')sendChat(this.value)">
+    <button class="csnd" onclick="sendChat(document.getElementById('cinp').value)">➤</button>
+  </div>
+</div>
+
+<button id="scTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftm">
+    <div class="fta">
+      <div class="logo"><div class="lm"><span>SL</span></div><div class="lt"><strong>GovTrack</strong><small>India's Job Portal</small></div></div>
+      <p>Your one-stop destination for tracking government exams, jobs, and career opportunities across India. Empowering millions of aspirants.</p>
+      <div class="ftd">⚠️ <strong>Disclaimer:</strong> GovTrack is NOT an official government website. Please verify all details from official sources before applying.</div>
+    </div>
+    <div class="ftc"><h4>Official Links</h4>
+      <a href="https://upsc.gov.in" target="_blank">UPSC India</a>
+      <a href="https://ssc.nic.in" target="_blank">SSC India</a>
+      <a href="https://www.indianrailways.gov.in" target="_blank">Indian Railways</a>
+      <a href="https://ibps.in" target="_blank">IBPS</a>
+      <a href="https://www.sbi.co.in" target="_blank">SBI Careers</a>
+      <a href="https://www.ncs.gov.in" target="_blank">NCS Portal</a>
+    </div>
+    <div class="ftc"><h4>Quick Links</h4>
+      <a onclick="go('jobs')">Latest Jobs</a>
+      <a onclick="go('cats')">Categories</a>
+      <a onclick="go('prep')">Preparation Hub</a>
+      <a onclick="go('apply')">How to Apply</a>
+      <a onclick="go('saved')">Saved Jobs</a>
+      <a onclick="go('dash')">My Dashboard</a>
+    </div>
+    <div class="ftc"><h4>Contact &amp; About</h4>
+      <a>About GovTrack</a><a>Privacy Policy</a><a>Terms of Use</a>
+      <a href="mailto:support@govtrack.in">support@govtrack.in</a>
+      <a>Report an Error</a>
+    </div>
+  </div>
+  <div class="ftb"><p>© 2025 GovTrack – SL Portal Pvt. Ltd. All rights reserved.</p><p>Built with ❤️ for India's Aspirants</p></div>
+</footer>
+
+<!-- SCRIPTS: data first, then app logic -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
